@@ -14,3 +14,7 @@ The easiest way is to write your own [telemetryInitializer](https://github.com/M
 To make the debugging process easier you can `enableDebug` mode and turn on the `verboseLogging` (see [config](https://github.com/Microsoft/ApplicationInsights-JS/blob/master/API-reference.md#config)). 
 
 You can also use an un-minified version of the JS SDK script [ai.js](https://az416426.vo.msecnd.net/scripts/a/ai.js). The easiest way to use it is to temporarily change snippet to load the `ai.js` file instead of `ai.0.js` (you can change the URL in the snippet). 
+
+## When I debug the SDK a lot of methods of the `appInsights` object are missing ##
+Most likely you hit a breakpoint before the full SDK was downloaded and you're only seeing methods defined in the snippet. 
+The snippet only defines stubs of all `track*()` and `[set|clear]AuthenticatedUserContext` functions and records if they were invoked. When the full library is downloaded ([ai.0.js](https://az416426.vo.msecnd.net/scripts/a/ai.0.js)) all those stubs are replaced with real methods and all previously recorded methods are actually invoked and processed.
