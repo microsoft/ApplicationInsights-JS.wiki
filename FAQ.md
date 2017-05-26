@@ -26,3 +26,15 @@ The JS SDK is using a `message` field from the [Error](https://developer.mozilla
 throw { a: '1', b: '2' };                           // "Uncaught [object Object]"
 throw { a: '1', b: '2', toString: () => 'a + b' };  // "Uncaught a + b"
 ```
+
+## What information is the SDK storing in cookies? 
+
+The JS SDK is storing the following information in cookies: 
+
+| Name  | Purpose | Expiration | Retires |
+| ----- | ------- | ---------- | ------- |
+| ai_session | Session tracking | 30 minutes | End of session |
+| ai_user | User tracking | 365 days | Never |
+| ai_authUser | User tracking | 365 days | When user logs out |
+
+You can tell the SDK not to use cookies by setting `isCookieUseDisabled: true` in the [config](https://github.com/Microsoft/ApplicationInsights-JS/blob/master/API-reference.md#config). Please keep in mind that session and user tracking will by disabled and some charts will have limited data in Azure Portal.
