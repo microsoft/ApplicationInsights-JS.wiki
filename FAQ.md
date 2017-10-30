@@ -38,3 +38,16 @@ The JS SDK is storing the following information in cookies:
 | ai_authUser | User tracking | 365 days | When user logs out |
 
 You can tell the SDK not to use cookies by setting `isCookieUseDisabled: true` in the [config](https://github.com/Microsoft/ApplicationInsights-JS/blob/master/API-reference.md#config). Please keep in mind that session and user tracking will by disabled and some charts will have limited data in Azure Portal.
+
+## How to set a custom cloud_rolename? 
+
+To set a customer `cloud_rolename` you need to write a [telemetryInitializer](https://github.com/Microsoft/ApplicationInsights-JS/blob/master/API-reference.md#addtelemetryinitializer) function and set an `ai.device.roleName` tag on each envelope. 
+For a full list of tags check [ContextTagKeys.ts](https://github.com/Microsoft/ApplicationInsights-JS/blob/master/JavaScript/JavaScriptSDK.Interfaces/Contracts/Generated/ContextTagKeys.ts). 
+
+```
+AppInsights.queue.push(() => {
+    AppInsights.context.addTelemetryInitializer((envelope: Microsoft.ApplicationInsights.IEnvelope) => {
+                    envelope.tags['ai.device.roleName'] = "MyClientApp";
+                });
+});
+```
